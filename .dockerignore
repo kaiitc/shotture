@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.gitignore
+*.md
+.claude
+.opencode
+plans
+docs
+.env*
+.DS_Store

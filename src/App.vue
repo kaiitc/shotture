@@ -1,20 +1,41 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import EditorSidebar from '@/components/EditorSidebar.vue'
+import EditorCanvas from '@/components/EditorCanvas.vue'
+import { exportToPng } from '@/composables/use-export-canvas'
+
+const canvasComponent = ref<InstanceType<typeof EditorCanvas> | null>(null)
+
+async function handleExport() {
+  const el = canvasComponent.value?.canvasRef
+  if (el) {
+    await exportToPng(el, 'shotture-export.png')
+  }
+}
 </script>
 
 <template>
   <div class="app">
-    <h1>Shotture</h1>
-    <p>Screenshot editor - coming soon</p>
+    <EditorSidebar @export="handleExport" />
+    <EditorCanvas ref="canvasComponent" />
   </div>
 </template>
 
-<style scoped>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #09090b;
+  color: #fafafa;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
 .app {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
 }
 </style>
