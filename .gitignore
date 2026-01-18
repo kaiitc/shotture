@@ -69,7 +69,10 @@ __pycache__
 
 # CK meta commands
 prompt.md
-ck.md
+ck.md\
+AGENTS.md
+.opencode
+
 
 # Gemini CLI settings (symlink to .claude/.mcp.json)
 .gemini/settings.json
@@ -78,3 +81,4 @@ ck.md
 # Custom folder
 /docs/idea/
 /plans
+/tests
